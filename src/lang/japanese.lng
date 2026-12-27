@@ -1,0 +1,17 @@
+##grflangid 0x39
+STR_GRF_NAME :E131系（JP+追加セット）
+STR_GRF_DESC :JP+系統に未収録のJR東日本E131系電車。2〜4両ワンマン編成。塗装はリフィットで0番台（房総・鹿島）、500番台（相模）、600番台（日光・宇都宮）、800番台（仙石）、1000番台（鶴見）を選択可能。グラフィックはJP+（OpenTTD-JPplus）のE235系スプライトを土台にE131系へ改変した派生物。GPL v2。
+STR_NAME_CABMOTOR :クモハE131形（先頭・電動車）
+STR_NAME_MIDMOTOR :モハE130形（中間・電動車）
+STR_NAME_MIDTRAILER :サハE131形（中間・付随車）
+STR_NAME_CABTRAILER :クハE130形（先頭・付随車）
+STR_SUB_BOSO :0番台 房総・鹿島塗装
+STR_SUB_SAGAMI :500番台 相模塗装
+STR_SUB_NIKKO :600番台 日光・宇都宮塗装
+STR_SUB_SENSEKI :800番台 仙石塗装
+STR_SUB_TSURUMI :1000番台 鶴見塗装
+STR_DESC_CABMOTOR :最高110km/h、600kW（MT83 150kW×4）、直流1500V、狭軌。運転台付き電動車、片側4扉、ワンマン対応。
+STR_DESC_MIDMOTOR :最高110km/h、600kW（MT83 150kW×4）、直流1500V、狭軌。シングルアームパンタグラフ付き中間電動車。
+STR_DESC_MIDTRAILER :最高110km/h、直流1500V、狭軌。中間付随車。
+STR_DESC_CABTRAILER :最高110km/h、直流1500V、狭軌。トイレ・車いすスペース付き先頭付随車。
+STR_ATTACH_ERROR :E131系の車両同士でしか連結できません

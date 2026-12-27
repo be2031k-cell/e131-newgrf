@@ -1,0 +1,283 @@
+/*
+ * E131 Series Add-on NewGRF (JP+ compatible)
+ * Code original; sprites are a GPL v2 derivative of JP+ (OpenTTD-JPplus)
+ * E235 series artwork, recoloured and reworked for the E131 series.
+ * Specs: JR East E131 series EMU - 110 km/h, 1500 V DC, 1067 mm,
+ * MT83 150 kW motors, 20 m 4-door stainless cars, in service 2021-03-13.
+ */
+grf {
+    grfid: "M131";
+    name: string(STR_GRF_NAME);
+    desc: string(STR_GRF_DESC);
+    version: 23;
+    min_compatible_version: 1;
+}
+
+/* Same fallback chain as JP+ MU: JP+ Tracks narrow-gauge DC first,
+ * then standard electric rail, so this set works with or without JP+ Tracks. */
+railtypetable {
+    TR_1067_DC: [NAAD, NAAE, NABE, ELNG, ELRL],
+    RAIL, ELRL,
+}
+
+template tmpl_vehicle_basic(x, y) {
+    [x,      y,  8, 24,  -3, -16]
+    [x +  9, y, 22, 20, -13, -13]
+    [x + 32, y - 1, 32, 17, -14, -13]
+    [x + 65, y, 22, 20,  -5, -12]
+}
+template tmpl_vehicle_8_views(num, reversed) {
+    tmpl_vehicle_basic(reversed ? 89 : 1, 1 + 32 * num)
+    tmpl_vehicle_basic(reversed ? 1 : 89, 1 + 32 * num)
+}
+template tmpl_vehicle_single(num, xsize, ysize, xrel, yrel) {
+    [1, 1 + 32 * num, xsize, ysize, xrel, yrel]
+}
+
+spriteset(set_cabmotor_boso, "gfx/cabmotor.png") { tmpl_vehicle_8_views(0, 0) }
+spriteset(set_cabmotor_sagami, "gfx/cabmotor.png") { tmpl_vehicle_8_views(1, 0) }
+spriteset(set_cabmotor_nikko, "gfx/cabmotor.png") { tmpl_vehicle_8_views(2, 0) }
+spriteset(set_cabmotor_senseki, "gfx/cabmotor.png") { tmpl_vehicle_8_views(3, 0) }
+spriteset(set_cabmotor_tsurumi, "gfx/cabmotor.png") { tmpl_vehicle_8_views(4, 0) }
+spriteset(set_cabmotor_purchase, "gfx/cabmotor.png") { tmpl_vehicle_single(5, 53, 14, -25, -10) }
+switch(FEAT_TRAINS, SELF, sw_cabmotor_gfx, cargo_subtype) {
+    1: set_cabmotor_sagami;
+    2: set_cabmotor_nikko;
+    3: set_cabmotor_senseki;
+    4: set_cabmotor_tsurumi;
+    default: set_cabmotor_boso;
+}
+switch(FEAT_TRAINS, SELF, sw_cabmotor_subtype, cargo_subtype) {
+    1: return string(STR_SUB_SAGAMI);
+    2: return string(STR_SUB_NIKKO);
+    3: return string(STR_SUB_SENSEKI);
+    4: return string(STR_SUB_TSURUMI);
+    default: return string(STR_SUB_BOSO);
+}
+spriteset(set_midmotor_boso, "gfx/midmotor.png") { tmpl_vehicle_8_views(0, 0) }
+spriteset(set_midmotor_sagami, "gfx/midmotor.png") { tmpl_vehicle_8_views(1, 0) }
+spriteset(set_midmotor_nikko, "gfx/midmotor.png") { tmpl_vehicle_8_views(2, 0) }
+spriteset(set_midmotor_senseki, "gfx/midmotor.png") { tmpl_vehicle_8_views(3, 0) }
+spriteset(set_midmotor_tsurumi, "gfx/midmotor.png") { tmpl_vehicle_8_views(4, 0) }
+spriteset(set_midmotor_purchase, "gfx/midmotor.png") { tmpl_vehicle_single(5, 53, 14, -25, -10) }
+switch(FEAT_TRAINS, SELF, sw_midmotor_gfx, cargo_subtype) {
+    1: set_midmotor_sagami;
+    2: set_midmotor_nikko;
+    3: set_midmotor_senseki;
+    4: set_midmotor_tsurumi;
+    default: set_midmotor_boso;
+}
+switch(FEAT_TRAINS, SELF, sw_midmotor_subtype, cargo_subtype) {
+    1: return string(STR_SUB_SAGAMI);
+    2: return string(STR_SUB_NIKKO);
+    3: return string(STR_SUB_SENSEKI);
+    4: return string(STR_SUB_TSURUMI);
+    default: return string(STR_SUB_BOSO);
+}
+spriteset(set_midtrailer_boso, "gfx/midtrailer.png") { tmpl_vehicle_8_views(0, 0) }
+spriteset(set_midtrailer_sagami, "gfx/midtrailer.png") { tmpl_vehicle_8_views(1, 0) }
+spriteset(set_midtrailer_nikko, "gfx/midtrailer.png") { tmpl_vehicle_8_views(2, 0) }
+spriteset(set_midtrailer_senseki, "gfx/midtrailer.png") { tmpl_vehicle_8_views(3, 0) }
+spriteset(set_midtrailer_tsurumi, "gfx/midtrailer.png") { tmpl_vehicle_8_views(4, 0) }
+spriteset(set_midtrailer_purchase, "gfx/midtrailer.png") { tmpl_vehicle_single(5, 53, 14, -25, -10) }
+switch(FEAT_TRAINS, SELF, sw_midtrailer_gfx, cargo_subtype) {
+    1: set_midtrailer_sagami;
+    2: set_midtrailer_nikko;
+    3: set_midtrailer_senseki;
+    4: set_midtrailer_tsurumi;
+    default: set_midtrailer_boso;
+}
+switch(FEAT_TRAINS, SELF, sw_midtrailer_subtype, cargo_subtype) {
+    1: return string(STR_SUB_SAGAMI);
+    2: return string(STR_SUB_NIKKO);
+    3: return string(STR_SUB_SENSEKI);
+    4: return string(STR_SUB_TSURUMI);
+    default: return string(STR_SUB_BOSO);
+}
+spriteset(set_cabtrailer_boso, "gfx/cabtrailer.png") { tmpl_vehicle_8_views(0, 1) }
+spriteset(set_cabtrailer_sagami, "gfx/cabtrailer.png") { tmpl_vehicle_8_views(1, 1) }
+spriteset(set_cabtrailer_nikko, "gfx/cabtrailer.png") { tmpl_vehicle_8_views(2, 1) }
+spriteset(set_cabtrailer_senseki, "gfx/cabtrailer.png") { tmpl_vehicle_8_views(3, 1) }
+spriteset(set_cabtrailer_tsurumi, "gfx/cabtrailer.png") { tmpl_vehicle_8_views(4, 1) }
+spriteset(set_cabtrailer_purchase, "gfx/cabtrailer.png") { tmpl_vehicle_single(5, 53, 14, -25, -10) }
+switch(FEAT_TRAINS, SELF, sw_cabtrailer_gfx, cargo_subtype) {
+    1: set_cabtrailer_sagami;
+    2: set_cabtrailer_nikko;
+    3: set_cabtrailer_senseki;
+    4: set_cabtrailer_tsurumi;
+    default: set_cabtrailer_boso;
+}
+switch(FEAT_TRAINS, SELF, sw_cabtrailer_subtype, cargo_subtype) {
+    1: return string(STR_SUB_SAGAMI);
+    2: return string(STR_SUB_NIKKO);
+    3: return string(STR_SUB_SENSEKI);
+    4: return string(STR_SUB_TSURUMI);
+    default: return string(STR_SUB_BOSO);
+}
+switch(FEAT_TRAINS, SELF, sw_e131_attach, vehicle_type_id) {
+    e131_cabmotor: return CB_RESULT_ATTACH_ALLOW;
+    e131_midmotor: return CB_RESULT_ATTACH_ALLOW;
+    e131_midtrailer: return CB_RESULT_ATTACH_ALLOW;
+    e131_cabtrailer: return CB_RESULT_ATTACH_ALLOW;
+    return string(STR_ATTACH_ERROR);
+}
+
+item(FEAT_TRAINS, e131_cabmotor) {
+    property {
+        name: string(STR_NAME_CABMOTOR);
+        climates_available: bitmask(CLIMATE_TEMPERATE, CLIMATE_ARCTIC, CLIMATE_TROPICAL);
+        introduction_date: date(2021, 3, 13);
+        model_life: 0;
+        vehicle_life: 40;
+        reliability_decay: 20;
+        refittable_cargo_classes: bitmask(CC_PASSENGERS);
+        non_refittable_cargo_classes: bitmask();
+        loading_speed: 6;
+        cost_factor: 24;
+        running_cost_factor: 55;
+        sprite_id: SPRITE_ID_NEW_TRAIN;
+        speed: 110 km/h;
+        misc_flags: bitmask(TRAIN_FLAG_MU);
+        refit_cost: 0;
+        track_type: TR_1067_DC;
+        ai_special_flag: AI_FLAG_PASSENGER;
+        power: 600 kW;
+        running_cost_base: RUNNING_COST_ELECTRIC;
+        dual_headed: 1;
+        cargo_capacity: 137;
+        weight: 40 ton;
+        ai_engine_rank: 0;
+        engine_class: ENGINE_CLASS_ELECTRIC;
+        tractive_effort_coefficient: 0.28;
+        air_drag_coefficient: 0.06;
+        length: 8;
+        visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 4, ENABLE_WAGON_POWER);
+    }
+    graphics {
+        default: sw_cabmotor_gfx;
+        purchase: set_cabmotor_purchase;
+        cargo_subtype_text: sw_cabmotor_subtype;
+        additional_text: string(STR_DESC_CABMOTOR);
+        can_attach_wagon: sw_e131_attach;
+    }
+}
+
+item(FEAT_TRAINS, e131_midmotor) {
+    property {
+        name: string(STR_NAME_MIDMOTOR);
+        climates_available: bitmask(CLIMATE_TEMPERATE, CLIMATE_ARCTIC, CLIMATE_TROPICAL);
+        introduction_date: date(2021, 3, 13);
+        model_life: 0;
+        vehicle_life: 40;
+        reliability_decay: 20;
+        refittable_cargo_classes: bitmask(CC_PASSENGERS);
+        non_refittable_cargo_classes: bitmask();
+        loading_speed: 6;
+        cost_factor: 22;
+        running_cost_factor: 50;
+        sprite_id: SPRITE_ID_NEW_TRAIN;
+        speed: 110 km/h;
+        misc_flags: bitmask(TRAIN_FLAG_MU);
+        refit_cost: 0;
+        track_type: TR_1067_DC;
+        ai_special_flag: AI_FLAG_PASSENGER;
+        power: 600 kW;
+        running_cost_base: RUNNING_COST_ELECTRIC;
+        dual_headed: 0;
+        cargo_capacity: 148;
+        weight: 38 ton;
+        ai_engine_rank: 0;
+        engine_class: ENGINE_CLASS_ELECTRIC;
+        tractive_effort_coefficient: 0.28;
+        air_drag_coefficient: 0.06;
+        length: 8;
+        visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 4, ENABLE_WAGON_POWER);
+    }
+    graphics {
+        default: sw_midmotor_gfx;
+        purchase: set_midmotor_purchase;
+        cargo_subtype_text: sw_midmotor_subtype;
+        additional_text: string(STR_DESC_MIDMOTOR);
+        can_attach_wagon: sw_e131_attach;
+    }
+}
+
+item(FEAT_TRAINS, e131_midtrailer) {
+    property {
+        name: string(STR_NAME_MIDTRAILER);
+        climates_available: bitmask(CLIMATE_TEMPERATE, CLIMATE_ARCTIC, CLIMATE_TROPICAL);
+        introduction_date: date(2021, 3, 13);
+        model_life: 0;
+        vehicle_life: 40;
+        reliability_decay: 20;
+        refittable_cargo_classes: bitmask(CC_PASSENGERS);
+        non_refittable_cargo_classes: bitmask();
+        loading_speed: 6;
+        cost_factor: 16;
+        running_cost_factor: 30;
+        sprite_id: SPRITE_ID_NEW_TRAIN;
+        speed: 110 km/h;
+        misc_flags: bitmask(TRAIN_FLAG_MU);
+        refit_cost: 0;
+        track_type: TR_1067_DC;
+        ai_special_flag: AI_FLAG_PASSENGER;
+        power: 0 kW;
+        running_cost_base: RUNNING_COST_ELECTRIC;
+        dual_headed: 0;
+        cargo_capacity: 148;
+        weight: 31 ton;
+        ai_engine_rank: 0;
+        engine_class: ENGINE_CLASS_ELECTRIC;
+        tractive_effort_coefficient: 0.28;
+        air_drag_coefficient: 0.06;
+        length: 8;
+        visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, ENABLE_WAGON_POWER);
+    }
+    graphics {
+        default: sw_midtrailer_gfx;
+        purchase: set_midtrailer_purchase;
+        cargo_subtype_text: sw_midtrailer_subtype;
+        additional_text: string(STR_DESC_MIDTRAILER);
+        can_attach_wagon: sw_e131_attach;
+    }
+}
+
+item(FEAT_TRAINS, e131_cabtrailer) {
+    property {
+        name: string(STR_NAME_CABTRAILER);
+        climates_available: bitmask(CLIMATE_TEMPERATE, CLIMATE_ARCTIC, CLIMATE_TROPICAL);
+        introduction_date: date(2021, 3, 13);
+        model_life: 0;
+        vehicle_life: 40;
+        reliability_decay: 20;
+        refittable_cargo_classes: bitmask(CC_PASSENGERS);
+        non_refittable_cargo_classes: bitmask();
+        loading_speed: 6;
+        cost_factor: 20;
+        running_cost_factor: 40;
+        sprite_id: SPRITE_ID_NEW_TRAIN;
+        speed: 110 km/h;
+        misc_flags: bitmask(TRAIN_FLAG_MU);
+        refit_cost: 0;
+        track_type: TR_1067_DC;
+        ai_special_flag: AI_FLAG_PASSENGER;
+        power: 0 kW;
+        running_cost_base: RUNNING_COST_ELECTRIC;
+        dual_headed: 0;
+        cargo_capacity: 127;
+        weight: 34 ton;
+        ai_engine_rank: 0;
+        engine_class: ENGINE_CLASS_ELECTRIC;
+        tractive_effort_coefficient: 0.28;
+        air_drag_coefficient: 0.06;
+        length: 8;
+        visual_effect_and_powered: visual_effect_and_powered(VISUAL_EFFECT_DISABLE, 0, ENABLE_WAGON_POWER);
+    }
+    graphics {
+        default: sw_cabtrailer_gfx;
+        purchase: set_cabtrailer_purchase;
+        cargo_subtype_text: sw_cabtrailer_subtype;
+        additional_text: string(STR_DESC_CABTRAILER);
+        can_attach_wagon: sw_e131_attach;
+    }
+}

@@ -1,0 +1,17 @@
+##grflangid 0x01
+STR_GRF_NAME :E131 Series (JP+ Add-on)
+STR_GRF_DESC :JR East E131 series EMU, missing from JP+ sets. 2-4 car one-man EMUs: Boso/Kashima (0), Sagami (500), Nikko/Utsunomiya (600), Senseki (800) and Tsurumi (1000) liveries via refit. Sprites derived from JP+ (OpenTTD-JPplus) E235 artwork, recoloured for E131. GPL v2.
+STR_NAME_CABMOTOR :KuMoHa E131 (Cab, Motor)
+STR_NAME_MIDMOTOR :MoHa E130 (Motor)
+STR_NAME_MIDTRAILER :SaHa E131 (Trailer)
+STR_NAME_CABTRAILER :KuHa E130 (Cab, Trailer)
+STR_SUB_BOSO :0 series - Boso / Kashima Livery
+STR_SUB_SAGAMI :500 series - Sagami Livery
+STR_SUB_NIKKO :600 series - Nikko / Utsunomiya Livery
+STR_SUB_SENSEKI :800 series - Senseki Livery
+STR_SUB_TSURUMI :1000 series - Tsurumi Livery
+STR_DESC_CABMOTOR :110 km/h, 600 kW (4x MT83 150 kW), 1500 V DC, 1067 mm. Driving motor car, 4 doors/side, one-man equipped.
+STR_DESC_MIDMOTOR :110 km/h, 600 kW (4x MT83 150 kW), 1500 V DC, 1067 mm. Intermediate motor car with single-arm pantograph.
+STR_DESC_MIDTRAILER :110 km/h, 1500 V DC, 1067 mm. Intermediate trailer car.
+STR_DESC_CABTRAILER :110 km/h, 1500 V DC, 1067 mm. Driving trailer with toilet and wheelchair space.
+STR_ATTACH_ERROR :Only E131 series cars can be attached
